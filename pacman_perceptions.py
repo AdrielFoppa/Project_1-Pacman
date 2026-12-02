@@ -1,221 +1,5 @@
 import game_engine
 
-def ghost_up(game_state, range=1):
-    pacman = game_state['pacman']
-        
-    visibility = 0
-    while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
-        if pacman['y'] - visibility < 0 or game_state['grid'][pacman['y'] - visibility][pacman['x']] == game_engine.WALL:
-            break
-        else:
-            for ghost in game_state['ghosts']:
-                if ghost['alive'] and ghost['y'] == pacman['y'] - visibility and ghost['x'] == pacman['x']:
-                    return True
-                    
-            visibility += 1
-    return False
-
-def ghost_down(game_state, range=1):
-    pacman = game_state['pacman']
-    
-    visibility = 0
-    while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
-        if pacman['y'] + visibility >= game_state['grid_size'][1] or game_state['grid'][pacman['y'] + visibility][pacman['x']] == game_engine.WALL:
-            break
-        else:
-            for ghost in game_state['ghosts']:
-                if ghost['alive'] and ghost['y'] == pacman['y'] + visibility and ghost['x'] == pacman['x']:
-                    return True
-
-            visibility += 1
-    return False
-
-def ghost_left(game_state, range=1):
-    pacman = game_state['pacman']
-    
-    visibility = 0
-    while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
-        if pacman['x'] - visibility < 0 or game_state['grid'][pacman['y']][pacman['x'] - visibility] == game_engine.WALL:
-            break
-        else:
-            for ghost in game_state['ghosts']:
-                if ghost['alive'] and ghost['y'] == pacman['y']  and ghost['x'] == pacman['x']- visibility:
-                    return True
-            visibility += 1
-    return False
-
-def ghost_right(game_state, range=1):
-    pacman = game_state['pacman']
-    
-    visibility = 0
-    while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
-        if pacman['x'] + visibility >= game_state['grid_size'][0] or game_state['grid'][pacman['y']][pacman['x'] + visibility] == game_engine.WALL:
-            break
-        else:
-            for ghost in game_state['ghosts']:
-                if ghost['alive'] and ghost['y'] == pacman['y']  and ghost['x'] == pacman['x'] + visibility:
-                    return True
-            visibility += 1
-    return False
-
-
-def dot_up(game_state, range=1):
-    pacman = game_state['pacman']
-    
-    visibility = 0
-    while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
-        if pacman['y'] - visibility < 0 or game_state['grid'][pacman['y'] - visibility][pacman['x']] == game_engine.WALL:
-            break
-        else:
-            if game_state['grid'][pacman['y']-visibility][pacman['x']] == game_engine.DOT or game_state['grid'][pacman['y']-visibility][pacman['x']] == game_engine.POWER_PELLET:
-                return True
-            visibility += 1
-    return False
-    
-def dot_down(game_state, range=1):
-    pacman = game_state['pacman']
-    
-    visibility = 0
-    while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
-        if pacman['y'] + visibility >= game_state['grid_size'][1] or game_state['grid'][pacman['y'] + visibility][pacman['x']] == game_engine.WALL:
-            break
-        else:
-            if game_state['grid'][pacman['y']+visibility][pacman['x']] == game_engine.DOT or game_state['grid'][pacman['y']+visibility][pacman['x']] == game_engine.POWER_PELLET:
-                return True
-            visibility += 1
-    return False
-
-
-    
-def dot_left(game_state, range=1):
-    pacman = game_state['pacman']
-    
-    visibility = 0
-    while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
-        if pacman['x'] - visibility < 0 or game_state['grid'][pacman['y']][pacman['x'] - visibility] == game_engine.WALL:
-            break
-        else:
-            if game_state['grid'][pacman['y']][pacman['x'] - visibility] == game_engine.DOT or game_state['grid'][pacman['y']][pacman['x'] - visibility] == game_engine.POWER_PELLET:
-                return True
-            visibility += 1
-    return False
-    
-    
-def dot_right(game_state, range=1):
-    pacman = game_state['pacman']
-    
-    visibility = 0
-    while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
-        if pacman['x'] + visibility >= game_state['grid_size'][0] or game_state['grid'][pacman['y']][pacman['x'] + visibility] == game_engine.WALL:
-            break
-        else:
-            if game_state['grid'][pacman['y']][pacman['x'] + visibility] == game_engine.DOT or game_state['grid'][pacman['y']][pacman['x'] + visibility] == game_engine.POWER_PELLET:
-                return True
-            visibility += 1
-    return False
-
-def ghost_frightened_up(game_state, range=1):
-    pacman = game_state['pacman']
-    
-    visibility = 0
-    while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
-        if pacman['y'] - visibility < 0 or game_state['grid'][pacman['y'] - visibility][pacman['x']] == game_engine.WALL:
-            break
-        else:
-            for ghost in game_state['ghosts']:
-                if ghost['alive'] and ghost['scared'] and ghost['y'] == pacman['y'] - visibility and ghost['x'] == pacman['x']:
-                    return True
-            visibility += 1
-    return False
-
-def ghost_frightened_down(game_state, range=1):
-    pacman = game_state['pacman']
-        
-    visibility = 0
-    while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
-        if pacman['y'] + visibility >= game_state['grid_size'][1] or game_state['grid'][pacman['y'] + visibility][pacman['x']] == game_engine.WALL:
-            break
-        else:
-            for ghost in game_state['ghosts']:
-                if ghost['alive'] and ghost['scared'] and ghost['y'] == pacman['y'] + visibility and ghost['x'] == pacman['x']:
-                    return True
-
-            visibility += 1
-    return False
-
-def ghost_frightened_left(game_state, range=1):
-    pacman = game_state['pacman']
-    
-    
-    visibility = 0
-    while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
-        if pacman['x'] - visibility < 0 or game_state['grid'][pacman['y']][pacman['x'] - visibility] == game_engine.WALL:
-            break
-        else:
-            for ghost in game_state['ghosts']:
-                if ghost['alive'] and ghost['scared'] and ghost['y'] == pacman['y']  and ghost['x'] == pacman['x']- visibility:
-                    return True
-            visibility += 1
-    return False
-
-def ghost_frightened_right(game_state, range=1):
-    pacman = game_state['pacman']
-        
-    visibility = 0
-    while(visibility < range):
-        ##check how far we can see. This is limited by both range and walls
-        if pacman['x'] + visibility >= game_state['grid_size'][0] or game_state['grid'][pacman['y']][pacman['x'] + visibility] == game_engine.WALL:
-            break
-        else:
-            for ghost in game_state['ghosts']:
-                if ghost['alive'] and ghost['scared'] and ghost['y'] == pacman['y']  and ghost['x'] == pacman['x'] + visibility:
-                    return True
-            visibility += 1
-    return False
-
-
-
-def wall_up(game_state):
-    pacman = game_state['pacman']
-    
-    if pacman['y'] == 0 or game_state['grid'][pacman['y'] - 1][pacman['x']] == game_engine.WALL:
-        return True
-    return False
-
-def wall_down(game_state):
-    pacman = game_state['pacman']
-    
-    if pacman['y'] == game_state['grid_size'][1]-1 or game_state['grid'][pacman['y'] + 1][pacman['x']] == game_engine.WALL:
-        return True
-    return False
-
-def wall_left(game_state):
-    pacman = game_state['pacman']
-    
-    if pacman['x'] == 0 or game_state['grid'][pacman['y']][pacman['x'] - 1] == game_engine.WALL:
-        return True
-    return False
-
-def wall_right(game_state):
-    pacman = game_state['pacman']
-    
-    if pacman['x'] == game_state['grid_size'][0]-1 or game_state['grid'][pacman['y']][pacman['x'] + 1] == game_engine.WALL:
-        return True
-    return False
-
-################################################################
-
 DIRECTION_VECTORS = {
     'up':    (0, -1),
     'down':  (0, 1),
@@ -225,11 +9,11 @@ DIRECTION_VECTORS = {
 
 def enemy_ghost_ahead(game_state):
     pacman = game_state['pacman'] #Identify the pacman
-    direction = pacman['direction'] or 'right'   #identify the direction pacman is facing
-    dx, dy = DIRECTION_VECTORS[direction]
+    direction = pacman['direction'] or 'right'   #identify the direction pacman is facing (up, left, right, down)
+    dx, dy = DIRECTION_VECTORS[direction] #take the values necessary to check the next cell
 
     width, height = game_state['grid_size'] #knows the size of the map 
-    x, y = pacman['x'] + dx, pacman['y'] + dy #first cell right in front of pacman
+    x, y = pacman['x'] + dx, pacman['y'] + dy #first cell right in front of pacman 
 
 #while the cell in front of pacman is inside the map and it is not a wall
     while 0 <= x < width and 0 <= y < height and game_state['grid'][y][x] != game_engine.WALL:
@@ -273,9 +57,28 @@ def pellet_ahead(game_state):
 
 #while the cell in front of pacman is inside the map and it is not a wall
     while 0 <= x < width and 0 <= y < height and game_state['grid'][y][x] != game_engine.WALL:
-        #check if the cell have a power pellet (POWER_PELLET) or a normal pellet (DOT)
-        if game_state['grid'][y][x] == game_engine.DOT or game_state['grid'][y][x] == game_engine.POWER_PELLET:
-            print(f"Pellet ahead in ({x}, {y})! ")
+        #check if the cell have a normal pellet (DOT)
+        if game_state['grid'][y][x] == game_engine.DOT:
+            print(f"Normal Pellet ahead in ({x}, {y})! ")
+            return True
+        #check the next cell until it is a wall or the edge of the map
+        x += dx
+        y += dy
+    return False
+
+def power_pellet_ahead(game_state):
+    pacman = game_state['pacman'] #Identify the pacman
+    direction = pacman['direction'] or 'right'   #identify the direction pacman is facing
+    dx, dy = DIRECTION_VECTORS[direction]
+
+    width, height = game_state['grid_size'] #knows the size of the map 
+    x, y = pacman['x'] + dx, pacman['y'] + dy #first cell right in front of pacman
+
+#while the cell in front of pacman is inside the map and it is not a wall
+    while 0 <= x < width and 0 <= y < height and game_state['grid'][y][x] != game_engine.WALL:
+        #check if the cell have a normal pellet (DOT)
+        if game_state['grid'][y][x] == game_engine.POWER_PELLET:
+            print(f"Power Pellet ahead in ({x}, {y})! ")
             return True
         #check the next cell until it is a wall or the edge of the map
         x += dx
@@ -291,7 +94,7 @@ def wall_ahead(game_state):
     x, y = pacman['x'] + dx, pacman['y'] + dy #first cell right in front of pacman
     #check if the cell in front of pacman is a wall 
     if 0 <= x < width and 0 <= y < height and game_state['grid'][y][x] == game_engine.WALL:
-        print(f"Wall ahead! ")
+        #print(f"Wall ahead! ")
         return True
     return False
 
@@ -314,7 +117,7 @@ def wall_left(game_state):
     #check if the cell left of pacman is a wall 
     if 0 <= x < width and 0 <= y < height and game_state['grid'][y][x] == game_engine.WALL:
         return True
-    print("no wall left")
+    #print("no wall left")
     return False
 
 def wall_right(game_state):
@@ -328,5 +131,33 @@ def wall_right(game_state):
     #check if the cell right of pacman is a wall 
     if 0 <= x < width and 0 <= y < height and game_state['grid'][y][x] == game_engine.WALL:
         return True
-    print("no wall right")
+    #print("no wall right")
+    return False
+
+def pellet_right(game_state):
+    pacman = game_state['pacman'] #Identify the pacman
+    direction = pacman['direction'] or 'right'   #identify the direction pacman is facing
+    right_direction = RIGHT_OF[direction]  #identify the direction that represents the right of pacman
+    dx, dy = DIRECTION_VECTORS[right_direction]
+
+    width, height = game_state['grid_size'] #knows the size of the map 
+    x, y = pacman['x'] + dx, pacman['y'] + dy #first cell right of pacman
+    #check if the cell right of pacman is a pellet
+    if 0 <= x < width and 0 <= y < height and game_state['grid'][y][x] == game_engine.DOT:
+        #print(f"pellet right in ({x}, {y})")
+        return True
+    return False
+
+def pellet_left(game_state):
+    pacman = game_state['pacman'] #Identify the pacman
+    direction = pacman['direction'] or 'right'   #identify the direction pacman is facing
+    left_direction = LEFT_OF[direction]  #identify the direction that represents the right of pacman
+    dx, dy = DIRECTION_VECTORS[left_direction]
+
+    width, height = game_state['grid_size'] #knows the size of the map 
+    x, y = pacman['x'] + dx, pacman['y'] + dy #first cell right of pacman
+    #check if the cell right of pacman is a pellet
+    if 0 <= x < width and 0 <= y < height and game_state['grid'][y][x] == game_engine.DOT:
+        #print(f"pellet left in ({x}, {y})")
+        return True
     return False
