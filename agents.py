@@ -36,7 +36,21 @@ def keyboard_controller(game_state):
 
         pacman['direction'] = pacman['next_direction']
         pacman['next_direction'] = None
-        
+    #pacman_perceptions.enemy_ghost_ahead(game_state)   # TESTE
+    #pacman_perceptions.scared_ghost_ahead(game_state)   # TESTE
+    #pacman_perceptions.pellet_ahead(game_state)   # TESTE
+    #pacman_perceptions.wall_ahead(game_state)   # TESTE
+    #pacman_perceptions.wall_left(game_state)   # TESTE
+    #pacman_perceptions.wall_right(game_state)   # TESTE
+    #pacman_perceptions.power_pellet_ahead(game_state)   # TESTE
+    #pacman_perceptions.pellet_right(game_state)   # TESTE
+    #pacman_perceptions.pellet_left(game_state)   # TESTE
+       # TESTE
+    #if pacman_perceptions.wall_ahead(game_state):
+       #turn_right(game_state)
+       #turn_left(game_state)
+       #reverse(game_state)
+
 def random_walk(agent, game_state):
     grid = game_state['grid']
     grid_size = game_state['grid_size']
@@ -62,7 +76,31 @@ def left(game_state):
     
 def right(game_state):
     game_engine.set_pacman_direction(game_state,'right')
-    
+
+def move_forward(game_state):
+    pacman = game_state['pacman']
+    direction = pacman['direction'] or 'right'
+    game_engine.set_pacman_direction(game_state, direction)
+
+def turn_left(game_state):
+    pacman = game_state['pacman']
+    direction = pacman['direction'] or 'right'
+    left_direction = pacman_perceptions.LEFT_OF[direction]
+    game_engine.set_pacman_direction(game_state, left_direction)
+
+def turn_right(game_state):
+    pacman = game_state['pacman']
+    direction = pacman['direction'] or 'right'
+    right_direction = pacman_perceptions.RIGHT_OF[direction]
+    game_engine.set_pacman_direction(game_state, right_direction)
+
+def reverse(game_state):
+    REVERSE_DIRECTION = {'up': 'down', 'down': 'up', 'left': 'right', 'right': 'left'}
+    pacman = game_state['pacman']
+    direction = pacman['direction'] or 'right'
+    reverse_direction = REVERSE_DIRECTION[direction]
+    game_engine.set_pacman_direction(game_state, reverse_direction)
+
 ##---TP1---    
 def pacman_reactive_agent(game_state):
     ##TODO: Implement the reactive agent
