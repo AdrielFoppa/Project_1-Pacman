@@ -104,7 +104,58 @@ def reverse(game_state):
 ##---TP1---    
 def pacman_reactive_agent(game_state):
     ##TODO: Implement the reactive agent
-    random.choice([up, down, left, right])(game_state)
+    ##random.choice([up, down, left, right])(game_state)
+    '''
+    perceptions
+    EG = enemy ghost forward
+    FG = Frightened Ghost forward
+    P = pellet forward
+    PP = power pellet forward
+    WF = wall forward
+    WL = wall left
+    WR = wall right
+    PR = pellet right
+    PL = pellet left
+
+    actions
+    MF = move forward
+    TL = Turn left
+    TR = Turn Right
+    R = Reverse
+
+    System production
+    1 - EG -> R
+    2 - FG -> MF
+    3 - PP -> MF
+    4 - P -> MF
+    5 - PL -> TL
+    6 - PR -> TR
+    7 - ¬WF -> MF
+    8 - ¬WL -> TL
+    9 - ¬WR -> TR
+    10 - WF,WL,WR -> R
+    '''
+    if(pacman_perceptions.enemy_ghost_ahead(game_state)):
+        reverse(game_state)
+    elif(pacman_perceptions.scared_ghost_ahead(game_state)):
+        move_forward(game_state)
+    elif(pacman_perceptions.power_pellet_ahead(game_state)):
+        move_forward(game_state)
+    elif(pacman_perceptions.pellet_ahead(game_state)):
+        move_forward(game_state)
+    elif(pacman_perceptions.pellet_left(game_state)):
+        turn_left(game_state)
+    elif(pacman_perceptions.pellet_right(game_state)):
+        turn_right(game_state)
+    elif(not pacman_perceptions.wall_ahead(game_state)):
+        move_forward(game_state)
+    elif(not pacman_perceptions.wall_left(game_state)):
+        turn_left(game_state)
+    elif(not pacman_perceptions.wall_right(game_state)):
+        turn_right(game_state)
+    elif(pacman_perceptions.wall_ahead(game_state) and pacman_perceptions.wall_left(game_state) and pacman_perceptions.wall_right(game_state)):
+        reverse(game_state)
+
 
     
 def blinky_agent(ghost, game_state):
