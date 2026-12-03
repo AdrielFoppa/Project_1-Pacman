@@ -7,7 +7,7 @@ if __name__ == "__main__":
     #ghost order: 'Blinky', 'Pinky', 'Inky', 'Clyde'
 
     #---Test---
-    
+    '''
     pacman_policy = agents.keyboard_controller #use the arrow keys to control pacman
     ghost_policies = [agents.random_walk for _ in range(4)] 
     frightened_ghost_policies = [agents.random_walk for _ in range(4)]
@@ -22,4 +22,4 @@ if __name__ == "__main__":
         frightened_ghost_policies = [agents.run_away_from_pacman for _ in range(4)]
         scores[i] = game_engine.main(pacman_policy, ghost_policies, frightened_ghost_policies, map_file='maps/originalClassic.txt')
     print("Average score: ", np.mean(scores), "Standard deviation: ", np.std(scores))
-    '''
+    

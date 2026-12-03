@@ -1,8 +1,8 @@
 import game_engine
 import pygame
-import pacman_perceptions
 import random
 import numpy as np
+import versions as version
 
 def keyboard_controller(game_state):
     direction = None
@@ -64,47 +64,12 @@ def random_walk(agent, game_state):
 def stationary_agent(ghost, game_state):
     pass
     
-#ACTIONS
-def up(game_state):
-    game_engine.set_pacman_direction(game_state,'up')
-    
-def down(game_state):
-    game_engine.set_pacman_direction(game_state,'down')
-    
-def left(game_state):
-    game_engine.set_pacman_direction(game_state,'left')
-    
-def right(game_state):
-    game_engine.set_pacman_direction(game_state,'right')
-
-def move_forward(game_state):
-    pacman = game_state['pacman']
-    direction = pacman['direction'] or 'right'
-    game_engine.set_pacman_direction(game_state, direction)
-
-def turn_left(game_state):
-    pacman = game_state['pacman']
-    direction = pacman['direction'] or 'right'
-    left_direction = pacman_perceptions.LEFT_OF[direction]
-    game_engine.set_pacman_direction(game_state, left_direction)
-
-def turn_right(game_state):
-    pacman = game_state['pacman']
-    direction = pacman['direction'] or 'right'
-    right_direction = pacman_perceptions.RIGHT_OF[direction]
-    game_engine.set_pacman_direction(game_state, right_direction)
-
-def reverse(game_state):
-    REVERSE_DIRECTION = {'up': 'down', 'down': 'up', 'left': 'right', 'right': 'left'}
-    pacman = game_state['pacman']
-    direction = pacman['direction'] or 'right'
-    reverse_direction = REVERSE_DIRECTION[direction]
-    game_engine.set_pacman_direction(game_state, reverse_direction)
 
 ##---TP1---    
 def pacman_reactive_agent(game_state):
     ##TODO: Implement the reactive agent
-    random.choice([up, down, left, right])(game_state)
+    #version.v1(game_state)
+    version.v2(game_state)
 
     
 def blinky_agent(ghost, game_state):

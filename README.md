@@ -5,7 +5,7 @@ A reactive Pac-Man agent built as a production system.
 
 ## Installation
 
-Run the commands below in Anaconda Prompt or in a terminal configured for conda.
+Make sure Python 3.10 is installed before creating the virtual environment.
 
 1. Clone and enter the repository fold:
 
@@ -14,22 +14,24 @@ git clone https://github.com/AdrielFoppa/Project_1-Pacman.git
 cd Project_1-Pacman
 ```
 
-2. Create an environment with Python 3.10:
+2. Create a virtual environment with Python 3.10:
 
 ```bash
-conda create -n pacman-ai python=3.10
+py -3.10 -m venv .venv
 ```
 
-3. Activate the environment:
+On macOS or Linux, use `python3.10 -m venv .venv` instead.
 
-```bash
-conda activate pacman-ai
-```
+3. Activate the environment. Use the command for your terminal:
+
+   - Windows Git Bash: `source .venv/Scripts/activate`
+   - Windows PowerShell: `.venv\Scripts\Activate.ps1`
+   - macOS or Linux: `source .venv/bin/activate`
 
 4. Install the dependencies:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ## Usage

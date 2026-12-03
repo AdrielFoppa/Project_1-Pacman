@@ -1,2 +1,7 @@
 Project_1.pdf
+<<<<<<< HEAD
 .venv/
+=======
+.venv/
+__pycache__/
+>>>>>>> 0d6991955047df83d16cd93d9cb1b11bd445be76
