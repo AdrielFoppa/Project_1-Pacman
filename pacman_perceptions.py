@@ -15,7 +15,7 @@ def enemy_ghost_ahead(game_state):
     width, height = game_state['grid_size'] #knows the size of the map 
     x, y = pacman['x'] + dx, pacman['y'] + dy #first cell right in front of pacman 
 
-#while the cell in front of pacman is inside the map and it is not a wall
+    #while the cell in front of pacman is inside the map and it is not a wall
     while 0 <= x < width and 0 <= y < height and game_state['grid'][y][x] != game_engine.WALL:
         for ghost in game_state['ghosts']: #For each ghost  
             #check if it is alive, not scared and in the same cell you are looking at the time
