@@ -140,24 +140,47 @@ def pellet_right(game_state):
     right_direction = RIGHT_OF[direction]  #identify the direction that represents the right of pacman
     dx, dy = DIRECTION_VECTORS[right_direction]
 
+    vision_multiplier = 5 #how many cells to check in front of pacman
+
     width, height = game_state['grid_size'] #knows the size of the map 
     x, y = pacman['x'] + dx, pacman['y'] + dy #first cell right of pacman
-    #check if the cell right of pacman is a pellet
-    if 0 <= x < width and 0 <= y < height and game_state['grid'][y][x] == game_engine.DOT:
-        #print(f"pellet right in ({x}, {y})")
-        return True
+    #loop through the cells right of pacman, up to the vision multiplier, and check if any of them contain a pellet
+    for i in range(vision_multiplier):
+            if 0 <= x+dx*i < width and 0 <= y+dy*i < height:
+                if game_state['grid'][y+dy*i][x+dx*i] == game_engine.WALL:
+                    break
+                #check if the cell left of pacman is a pellet
+                if game_state['grid'][y+dy*i][x+dx*i] == game_engine.DOT or game_state['grid'][y+dy*i][x+dx*i] == game_engine.POWER_PELLET:
+                    #print(f"pellet left in ({x}, {y})")
+                    return True
+                for ghost in game_state['ghosts']: #For each ghost  
+                    #check if it is alive, scared and in the same cell you are looking at the time
+                    if ghost['alive'] and  ghost['scared'] and ghost['x'] == x+dx*i and ghost['y'] == y+dy*i:
+                        print("Scared ghost ahead!")
+                        return True
     return False
 
 def pellet_left(game_state):
     pacman = game_state['pacman'] #Identify the pacman
     direction = pacman['direction'] or 'right'   #identify the direction pacman is facing
-    left_direction = LEFT_OF[direction]  #identify the direction that represents the right of pacman
+    left_direction = LEFT_OF[direction]  #identify the direction that represents the left of pacman
     dx, dy = DIRECTION_VECTORS[left_direction]
 
+    vision_multiplier = 5 #how many cells to check in front of pacman
+
     width, height = game_state['grid_size'] #knows the size of the map 
-    x, y = pacman['x'] + dx, pacman['y'] + dy #first cell right of pacman
-    #check if the cell right of pacman is a pellet
-    if 0 <= x < width and 0 <= y < height and game_state['grid'][y][x] == game_engine.DOT:
-        #print(f"pellet left in ({x}, {y})")
-        return True
+    x, y = pacman['x'] + dx, pacman['y'] + dy #first cell left of pacman
+    for i in range(vision_multiplier):
+        if 0 <= x+dx*i < width and 0 <= y+dy*i < height:
+            if game_state['grid'][y+dy*i][x+dx*i] == game_engine.WALL:
+                break
+            #check if the cell left of pacman is a pellet
+            if game_state['grid'][y+dy*i][x+dx*i] == game_engine.DOT or game_state['grid'][y+dy*i][x+dx*i] == game_engine.POWER_PELLET:
+                #print(f"pellet left in ({x}, {y})")
+                return True
+            for ghost in game_state['ghosts']: #For each ghost  
+                #check if it is alive, scared and in the same cell you are looking at the time
+                if ghost['alive'] and  ghost['scared'] and ghost['x'] == x+dx*i and ghost['y'] == y+dy*i:
+                    print("Scared ghost ahead!")
+                    return True
     return False
