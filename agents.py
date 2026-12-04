@@ -61,7 +61,8 @@ def pacman_reactive_agent(game_state):
     #version.v3(game_state)
     #version.v5(game_state)
     #version.v6(game_state)
-    version.v7(game_state)
+    #version.v7(game_state)
+    version.v8(game_state)
     
 
     

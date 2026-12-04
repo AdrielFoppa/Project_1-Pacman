@@ -181,3 +181,60 @@ System production:
 RESULTS:
 Average score: 226.49
 Standard deviation: 67.57373676214746
+
+# v8
+0. A prioridade é ir atras das power pellets
+    0.1. Se vir uma power pellet em um dos lados seguir em direcao a ela     
+1. Se vir um fantasma a frente em modo normal:
+    1.1. Verifica se pode escapar para um dos dois lados se nao houver fantasmas em 5 casas
+    1.2. Senao vai para a direcao oposta
+2. Senão, se vir uma pellet ou Power Pellet a frente, segue na direção dele.
+3. Senao, se vir uma pellet em um dos dois lados vira na direcao dela
+4. Senão, verifica se esta preso em um ciclo muito tempo e entra na primeira curva disponivel
+5. Senão, se não houver parede à frente, continua em frente.
+6. Senão, vira para a primeira direção livre, nesta ordem: direita, esquerda, traz.
+
+perceptions:
+EG = enemy ghost forward (range=5)
+EGL = Enemy ghost left   (range=5)
+EGR = Enemy ghost right  (range=5)
+PPL = power pellet left  (range=5)
+PPR = power pellet right (range=5)
+WF = wall forward        (range=1)
+WL = wall left           (range=1)
+WR = wall right          (range=1)
+P = pellet forward       (range=until it hits the next wall)
+PR = pellet right        (range=1)
+PL = pellet left         (range=1)
+
+perceptions from memory:
+LP = actions since Last Pellet eaten (Initial value = 0)
+PS = Prefered Side                   (initial value = 'R')
+PC = score of the Previous Cycle     (initial value = 0)
+ST = Stuck                           (LP>=30)
+
+memory actions:
+SL = Set PS to L
+SR = Set PS to R
+
+actions:
+MF = move forward
+TL = Turn left
+TR = Turn Right
+R = Reverse
+
+System production:
+1 -  PPR, ¬EGR              -> TR
+2 -  PPL, ¬EGL              -> TL
+3 -  EG, ¬WR, ¬EGR          -> TR
+4 -  EG, ¬WL, ¬EGL          -> TL
+5 -  EG                     -> R
+6 -  P                      -> MF
+7 -  PR                     -> TR
+8 -  PL                     -> TL
+9 -  ST, ¬WF, PS=R, ¬EGR    -> TR, SL
+10 - ST, ¬WF, PS=R, ¬EGL    -> TL, SR
+11 - ¬WF                    -> MF
+12 - ¬WR, ¬EGR              -> TR
+13 - ¬WL, ¬EGL              -> TL
+14 - else                   -> R
