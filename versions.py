@@ -239,7 +239,7 @@ def v4(game_state):
     elif(pacman_perceptions.wall_ahead(game_state) and pacman_perceptions.wall_left(game_state) and pacman_perceptions.wall_right(game_state)):
         action.reverse(game_state)
 
-def v5(game_state):
+def v5(game_state): #power pellet priority
     '''
     0. A prioridade é ir atras das power pellets
         0.1. Se vir uma power pellet em um dos lados seguir em direcao a ela     
@@ -394,9 +394,9 @@ def v6(game_state): #hunt first
     13 - ¬WR -> R
     14 - WF,WL,WR -> R
     '''
-    if(pacman_perceptions.scared_ghost_left(game_state,5)):
+    if(pacman_perceptions.scared_ghost_left(game_state)):
         action.turn_left(game_state)
-    elif(pacman_perceptions.scared_ghost_right(game_state,5)):
+    elif(pacman_perceptions.scared_ghost_right(game_state)):
         action.turn_right(game_state)
     elif(pacman_perceptions.power_pellet_left(game_state,5) and not pacman_perceptions.enemy_ghost_left(game_state,5)):
         action.turn_left(game_state)
@@ -447,7 +447,87 @@ def v6(game_state): #hunt first
     elif(pacman_perceptions.wall_ahead(game_state) and pacman_perceptions.wall_left(game_state) and pacman_perceptions.wall_right(game_state)):
         action.reverse(game_state)
 
+def v7(game_state): #power pellet priority with right turns first
+    '''
+    0. A prioridade é ir atras das power pellets
+        0.1. Se vir uma power pellet em um dos lados seguir em direcao a ela     
+    1. Se vir um fantasma a frente em modo normal:
+        1.1. Verifica se pode escapar para um dos dois lados se nao houver fantasmas em 5 casas
+        1.2. Senao vai para a direcao oposta
+    2. Senão, se vir uma pellet ou Power Pellet a frente, segue na direção dele.
+    3. Senao, se vir uma pellet em um dos dois lados vira na direcao dela
+    4. Senão, se não houver parede à frente, continua em frente.
+    5. Senão, vira para a primeira direção livre, nesta ordem: direita, esquerda, traz.
 
+    perceptions:
+    EG = enemy ghost forward
+    EGL = Enemy ghost left
+    EGR = Enemy ghost right
+    PPL = power pellet left
+    PPR = power pellet right
+    WF = wall forward
+    WL = wall left
+    WR = wall right
+    P = pellet forward
+    PR = pellet right
+    PL = pellet left
+
+    actions:
+    MF = move forward
+    TL = Turn left
+    TR = Turn Right
+    R = Reverse
+
+    System production:
+    1 - PPR, ¬EGR -> TR
+    2 - PPL, ¬EGL -> TL
+    3 - EG, ¬WR, ¬EGR -> TR
+    4 - EG, ¬WL, ¬EGL -> TL
+    5 - EG -> R
+    6 - P -> MF
+    7 - PR -> TR
+    8 - PL -> TL
+    9 - ¬WF -> MF
+    10 - ¬WR, ¬EGR -> TR
+    11 - ¬WL, ¬EGL -> TL
+    12 - else -> R
+    '''
+    # 1 PPR, ¬EGR -> TR
+    if(pacman_perceptions.power_pellet_right(game_state,5) and not pacman_perceptions.enemy_ghost_right(game_state,5)):
+        action.turn_right(game_state)
+    # 2 PPL, ¬EGL -> TL
+    elif(pacman_perceptions.power_pellet_left(game_state,5) and not pacman_perceptions.enemy_ghost_left(game_state,5)):
+        action.turn_left(game_state) 
+    # 3 - EG, ¬WR, ¬EGR -> TR
+    elif(pacman_perceptions.enemy_ghost_ahead(game_state) and not pacman_perceptions.wall_right(game_state) and not pacman_perceptions.enemy_ghost_right(game_state,5)):
+        action.turn_right(game_state)
+    # 4 - EG, ¬WL, ¬EGL -> TL
+    elif(pacman_perceptions.enemy_ghost_ahead(game_state) and not pacman_perceptions.wall_left(game_state) and not pacman_perceptions.enemy_ghost_left(game_state,5)):
+        action.turn_left(game_state)
+    # 5 - EG -> R
+    elif(pacman_perceptions.enemy_ghost_ahead(game_state)):
+        action.reverse(game_state)
+    # 6 - P -> MF
+    elif(pacman_perceptions.pellet_ahead(game_state)):
+        action.move_forward(game_state)
+    # 7 - PR -> TR
+    elif(pacman_perceptions.pellet_right(game_state)):
+        action.turn_right(game_state)
+    # 8 - PL -> TL
+    elif(pacman_perceptions.pellet_left(game_state)):
+        action.turn_left(game_state)
+    # 9 - ¬WF -> MF
+    elif(not pacman_perceptions.wall_ahead(game_state)):
+        action.move_forward(game_state)
+    # 10 - ¬WR, ¬EGR -> TR
+    elif(not pacman_perceptions.wall_right(game_state) and not pacman_perceptions.enemy_ghost_right(game_state,5)):
+        action.turn_right(game_state)
+    # 11 - ¬WL, ¬EGL -> TL
+    elif(not pacman_perceptions.wall_left(game_state) and not pacman_perceptions.enemy_ghost_left(game_state,5)):
+        action.turn_left(game_state)
+    # else -> R
+    else:
+        action.reverse(game_state)
 
 
 

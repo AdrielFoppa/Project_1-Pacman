@@ -71,7 +71,7 @@ def pellet_ahead(game_state, range=0):
     #while the cell in front of pacman is inside the map and it is not a wall
     while (range == 0 or step < range) and 0 <= x < width and 0 <= y < height and game_state['grid'][y][x] != game_engine.WALL:
         #check if the cell have a normal pellet (DOT)
-        if game_state['grid'][y][x] == game_engine.DOT:
+        if game_state['grid'][y][x] == game_engine.DOT or game_state['grid'][y][x] == game_engine.POWER_PELLET:
             #print(f"Normal Pellet ahead in ({x}, {y})! ")
             return True
         #check the next cell until it is a wall or the edge of the map
@@ -80,26 +80,26 @@ def pellet_ahead(game_state, range=0):
         step +=1
     return False
 
-def power_pellet_ahead(game_state, range=0):
-    pacman = game_state['pacman'] #Identify the pacman
-    direction = pacman['direction'] or 'right'   #identify the direction pacman is facing
-    dx, dy = DIRECTION_VECTORS[direction]
+# def power_pellet_ahead(game_state, range=0):
+#     pacman = game_state['pacman'] #Identify the pacman
+#     direction = pacman['direction'] or 'right'   #identify the direction pacman is facing
+#     dx, dy = DIRECTION_VECTORS[direction]
 
-    width, height = game_state['grid_size'] #knows the size of the map 
-    x, y = pacman['x'] + dx, pacman['y'] + dy #first cell right in front of pacman
+#     width, height = game_state['grid_size'] #knows the size of the map 
+#     x, y = pacman['x'] + dx, pacman['y'] + dy #first cell right in front of pacman
 
-    step=0
-#while the cell in front of pacman is inside the map and it is not a wall
-    while (range == 0 or step < range) and 0 <= x < width and 0 <= y < height and game_state['grid'][y][x] != game_engine.WALL:
-        #check if the cell have a normal pellet (DOT)
-        if game_state['grid'][y][x] == game_engine.POWER_PELLET:
-            #print(f"Power Pellet ahead in ({x}, {y})! ")
-            return True
-        #check the next cell until it is a wall or the edge of the map
-        x += dx
-        y += dy
-        step+=1
-    return False
+#     step=0
+# #while the cell in front of pacman is inside the map and it is not a wall
+#     while (range == 0 or step < range) and 0 <= x < width and 0 <= y < height and game_state['grid'][y][x] != game_engine.WALL:
+#         #check if the cell have a normal pellet (DOT)
+#         if game_state['grid'][y][x] == game_engine.POWER_PELLET:
+#             #print(f"Power Pellet ahead in ({x}, {y})! ")
+#             return True
+#         #check the next cell until it is a wall or the edge of the map
+#         x += dx
+#         y += dy
+#         step+=1
+#     return False
 
 def wall_ahead(game_state):
     pacman = game_state['pacman'] #Identify the pacman
