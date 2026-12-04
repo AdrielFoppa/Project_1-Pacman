@@ -85,3 +85,99 @@ System production:
 RESULTS:
 Average score: 116.95 Standard 
 deviation: 64.00787060979297
+
+# v4
+1. Se vir um fantasma a frente em modo normal:
+    1.1. Verifica se pode escapar para um dos dois lados se nao houver fantasmas em 5 casas
+    1.2. Senao vai para a direcao oposta
+2. Senão, se vir um fantasma assustado ou uma pellet ou Power Pellet a frente, segue na direção dele.
+3. Senao, se vir uma pellet em um dos dois lados vira na direcao dela
+4. Senão, se não houver parede à frente, continua em frente.
+5. Senão, vira para a primeira direção livre, nesta ordem: esquerda, direita, traz.
+
+perceptions:
+EG = enemy ghost forward
+FG = Frightened Ghost forward
+P = pellet forward
+PP = power pellet forward
+WF = wall forward
+WL = wall left
+WR = wall right
+PR = pellet right
+PL = pellet left
+EGL = Enemy ghost left
+EGR = Enemy ghost right
+
+actions:
+MF = move forward
+TL = Turn left
+TR = Turn Right
+R = Reverse
+
+System production:
+1 - EG, ¬WL, ¬EGL -> TL
+2 - EG, ¬WR, ¬EGR -> TR
+3 - EG -> R
+4 - FG -> MF
+5 - PP -> MF
+6 - P -> MF
+7 - PL -> TL
+8 - PR -> TR
+9 - ¬WF -> MF
+10 - ¬WL, ¬EGL -> TL
+11 - ¬WR, ¬EGR -> TR
+12 - ¬WL -> R
+13 - ¬WR -> R
+14 - WF,WL,WR -> R
+    
+RESULTS:
+Average score: 117.33
+Standard deviation: 64.65354669312427
+
+# v7
+0. A prioridade é ir atras das power pellets
+    0.1. Se vir uma power pellet em um dos lados seguir em direcao a ela     
+1. Se vir um fantasma a frente em modo normal:
+    1.1. Verifica se pode escapar para um dos dois lados se nao houver fantasmas em 5 casas
+    1.2. Senao vai para a direcao oposta
+2. Senão, se vir uma pellet ou Power Pellet a frente, segue na direção dele.
+3. Senao, se vir uma pellet em um dos dois lados vira na direcao dela
+4. Senão, se não houver parede à frente, continua em frente.
+5. Senão, vira para a primeira direção livre, nesta ordem: direita, esquerda, traz.
+
+perceptions:
+EG = enemy ghost forward
+EGL = Enemy ghost left
+EGR = Enemy ghost right
+PPL = power pellet left
+PPR = power pellet right
+WF = wall forward
+WL = wall left
+WR = wall right
+P = pellet forward
+PR = pellet right
+PL = pellet left
+
+actions:
+MF = move forward
+TL = Turn left
+TR = Turn Right
+R = Reverse
+
+System production:
+1 - PPR, ¬EGR -> TR
+2 - PPL, ¬EGL -> TL
+3 - EG, ¬WR, ¬EGR -> TR
+4 - EG, ¬WL, ¬EGL -> TL
+5 - EG -> R
+6 - P -> MF
+7 - PR -> TR
+8 - PL -> TL
+9 - ¬WF -> MF
+10 - ¬WR, ¬EGR -> TR
+11 - ¬WL, ¬EGL -> TL
+12 - else -> R
+
+RESULTS:
+Average score: 226.49
+Standard deviation: 67.57373676214746

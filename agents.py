@@ -36,20 +36,8 @@ def keyboard_controller(game_state):
 
         pacman['direction'] = pacman['next_direction']
         pacman['next_direction'] = None
-    #pacman_perceptions.enemy_ghost_ahead(game_state)   # TESTE
-    #pacman_perceptions.scared_ghost_ahead(game_state)   # TESTE
-    #pacman_perceptions.pellet_ahead(game_state)   # TESTE
-    #pacman_perceptions.wall_ahead(game_state)   # TESTE
-    #pacman_perceptions.wall_left(game_state)   # TESTE
-    #pacman_perceptions.wall_right(game_state)   # TESTE
-    #pacman_perceptions.power_pellet_ahead(game_state)   # TESTE
-    #pacman_perceptions.pellet_right(game_state)   # TESTE
-    #pacman_perceptions.pellet_left(game_state)   # TESTE
-       # TESTE
-    #if pacman_perceptions.wall_ahead(game_state):
-       #turn_right(game_state)
-       #turn_left(game_state)
-       #reverse(game_state)
+
+    version.teste(game_state)
 
 def random_walk(agent, game_state):
     grid = game_state['grid']
@@ -68,8 +56,13 @@ def stationary_agent(ghost, game_state):
 ##---TP1---    
 def pacman_reactive_agent(game_state):
     ##TODO: Implement the reactive agent
-    #version.v1(game_state)
-    version.v2(game_state)
+    #version.v1(game_state) 
+    #version.v2(game_state)
+    #version.v3(game_state)
+    #version.v5(game_state)
+    #version.v6(game_state)
+    version.v7(game_state)
+    
 
     
 def blinky_agent(ghost, game_state):
