@@ -85,3 +85,51 @@ System production:
 RESULTS:
 Average score: 116.95 Standard 
 deviation: 64.00787060979297
+
+# v4
+1. Se vir um fantasma a frente em modo normal:
+    1.1. Verifica se pode escapar para um dos dois lados se nao houver fantasmas em 5 casas
+    1.2. Senao vai para a direcao oposta
+2. Senão, se vir um fantasma assustado ou uma pellet ou Power Pellet a frente, segue na direção dele.
+3. Senao, se vir uma pellet em um dos dois lados vira na direcao dela
+4. Senão, se não houver parede à frente, continua em frente.
+5. Senão, vira para a primeira direção livre, nesta ordem: esquerda, direita, traz.
+
+perceptions:
+EG = enemy ghost forward
+FG = Frightened Ghost forward
+P = pellet forward
+PP = power pellet forward
+WF = wall forward
+WL = wall left
+WR = wall right
+PR = pellet right
+PL = pellet left
+EGL = Enemy ghost left
+EGR = Enemy ghost right
+
+actions:
+MF = move forward
+TL = Turn left
+TR = Turn Right
+R = Reverse
+
+System production:
+1 - EG, ¬WL, ¬EGL -> TL
+2 - EG, ¬WR, ¬EGR -> TR
+3 - EG -> R
+4 - FG -> MF
+5 - PP -> MF
+6 - P -> MF
+7 - PL -> TL
+8 - PR -> TR
+9 - ¬WF -> MF
+10 - ¬WL, ¬EGL -> TL
+11 - ¬WR, ¬EGR -> TR
+12 - ¬WL -> R
+13 - ¬WR -> R
+14 - WF,WL,WR -> R
+    
+RESULTS:
+Average score: 117.33
+Standard deviation: 64.65354669312427
