@@ -684,6 +684,8 @@ def v8(game_state): #same as v7 but with memory
     
     memory['PC'] = game_state['score'] #update the value
     stuck = memory['LP'] >= 30 #if LP >= 30 return true, which means it is stuck
+    PSR = memory['PS'] == 'R' #if PS is R return true, which means it prefers right
+    PSL = memory['PS'] == 'L' #if PS is L return true, which means it prefers left
 
     # 1 - PPR, ¬EGR -> TR
     if(pacman_perceptions.power_pellet_right(game_state,5) and not pacman_perceptions.enemy_ghost_right(game_state,5)):
@@ -710,11 +712,11 @@ def v8(game_state): #same as v7 but with memory
     elif(pacman_perceptions.pellet_left(game_state)):
         action.turn_left(game_state)
     # 9 - ST, ¬WF, PS=R, ¬EGR -> TR, SL
-    elif stuck and memory['PS'] == 'R' and not pacman_perceptions.wall_right(game_state) and not pacman_perceptions.enemy_ghost_right(game_state,5):
+    elif stuck and PSR and not pacman_perceptions.wall_right(game_state) and not pacman_perceptions.enemy_ghost_right(game_state,5):
         action.turn_right(game_state)
         memory['PS'] = 'L'
     # 10 - ST, ¬WF, PS=L, ¬EGL -> TL, SR
-    elif stuck and memory['PS'] == 'L' and not pacman_perceptions.wall_left(game_state) and not pacman_perceptions.enemy_ghost_left(game_state,5):
+    elif stuck and PSL and not pacman_perceptions.wall_left(game_state) and not pacman_perceptions.enemy_ghost_left(game_state,5):
         action.turn_left(game_state)
         memory['PS'] = 'R'
     # 11 - ¬WF -> MF
