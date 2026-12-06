@@ -641,6 +641,8 @@ def v8(game_state): #same as v7 but with memory
     PS = Prefered Side                   (initial value = 'R')
     PC = score of the Previous Cycle     (initial value = 0)
     ST = Stuck                           (LP>=30)
+    PSR = PS=R
+    PSL = PS=L
 
     memory actions:
     SL = Set PS to L
@@ -661,8 +663,8 @@ def v8(game_state): #same as v7 but with memory
     6 -  P                      -> MF
     7 -  PR                     -> TR
     8 -  PL                     -> TL
-    9 -  ST, ¬WF, PS=R, ¬EGR    -> TR, SL
-    10 - ST, ¬WF, PS=L, ¬EGL    -> TL, SR
+    9 -  ST, ¬WF, PSR, ¬EGR    -> TR, SL
+    10 - ST, ¬WF, PSL, ¬EGL    -> TL, SR
     11 - ¬WF                    -> MF
     12 - ¬WR, ¬EGR              -> TR
     13 - ¬WL, ¬EGL              -> TL
@@ -711,11 +713,11 @@ def v8(game_state): #same as v7 but with memory
     # 8 - PL -> TL
     elif(pacman_perceptions.pellet_left(game_state)):
         action.turn_left(game_state)
-    # 9 - ST, ¬WF, PS=R, ¬EGR -> TR, SL
+    # 9 - ST, ¬WF, PSR, ¬EGR -> TR, SL
     elif stuck and PSR and not pacman_perceptions.wall_right(game_state) and not pacman_perceptions.enemy_ghost_right(game_state,5):
         action.turn_right(game_state)
         memory['PS'] = 'L'
-    # 10 - ST, ¬WF, PS=L, ¬EGL -> TL, SR
+    # 10 - ST, ¬WF, PSL, ¬EGL -> TL, SR
     elif stuck and PSL and not pacman_perceptions.wall_left(game_state) and not pacman_perceptions.enemy_ghost_left(game_state,5):
         action.turn_left(game_state)
         memory['PS'] = 'R'
