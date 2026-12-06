@@ -317,6 +317,8 @@ LP = actions since Last Pellet eaten (Initial value = 0)
 PS = Prefered Side                   (initial value = 'R')
 PC = score of the Previous Cycle     (initial value = 0)
 ST = Stuck                           (LP>=30)
+PSR = Prefered Side Right            (PS=R)
+PSL = Prefered Side Left             (PS=L)
 
 memory actions:
 SL = Set PS to L
@@ -337,8 +339,8 @@ System production:
 6 -  P                      -> MF
 7 -  PR                     -> TR
 8 -  PL                     -> TL
-9 -  ST, ¬WF, PS=R, ¬EGR    -> TR, SL
-10 - ST, ¬WF, PS=L, ¬EGL    -> TL, SR
+9 -  ST, ¬WF, PSR, ¬EGR    -> TR, SL
+10 - ST, ¬WF, PSL, ¬EGL    -> TL, SR
 11 - ¬WF                    -> MF
 12 - ¬WR, ¬EGR              -> TR
 13 - ¬WL, ¬EGL              -> TL
